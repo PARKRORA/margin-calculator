@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마진율 계산기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>마진율 계산기</h1>
+    <p>상품의 판매 이익과 마진율을 계산합니다.</p>
+
+    <p>
+        <label>정상 판매가 (원)</label>
+        <input type="number" id="price">
+    </p>
+
+    <p>
+        <label>상품 매입가 (원)</label>
+        <input type="number" id="cost">
+    </p>
+
+    <p>
+        <label>판매 수수료 (%)</label>
+        <input type="number" id="fee">
+    </p>
+
+    <p>
+        <label>할인율 (%)</label>
+        <input type="number" id="discount">
+    </p>
+
+   <button onclick="calculate()">계산하기</button>
+   <hr>
+
+<h2>계산 결과</h2>
+
+<div class="result-grid">
+
+    <div class="result-card">
+        <p>할인 판매가</p>
+        <span id="sellingResult">-</span>
+    </div>
+
+    <div class="result-card">
+        <p>판매 수수료</p>
+        <span id="feeResult">-</span>
+    </div>
+
+    <div class="result-card">
+        <p>판매 이익</p>
+        <span id="profitResult">-</span>
+    </div>
+
+    <div class="result-card highlight">
+        <p>마진율</p>
+        <span id="marginResult">-</span>
+    </div>
+
+</div>
+<script>
+    function calculate() {
+        // 이전 계산 결과 초기화
+["sellingResult", "feeResult", "profitResult", "marginResult"].forEach(id => {
+    const element = document.getElementById(id);
+    element.textContent = "-";
+    element.classList.remove("negative");
+});
+        const price = Number(document.getElementById("price").value);
+        const cost = Number(document.getElementById("cost").value);
+        const fee = Number(document.getElementById("fee").value);
+        const discount = Number(document.getElementById("discount").value);
+// 빈 입력값 확인
+if (["price", "cost", "fee", "discount"].some(
+    id => document.getElementById(id).value.trim() === ""
+)) {
+    alert("모든 항목에 숫자를 입력해 주세요.");
+    return;
+}
+
+// 판매가 검증
+if (price <= 0) {
+    alert("판매가는 0원보다 커야 합니다.");
+    return;
+}
+
+// 매입가 검증
+if (cost < 0) {
+    alert("매입가는 0원 이상이어야 합니다.");
+    return;
+}
+
+// 수수료 검증
+if (fee < 0 || fee > 100) {
+    alert("판매 수수료는 0~100% 사이로 입력해 주세요.");
+    return;
+}
+
+// 할인율 검증
+if (discount < 0 || discount >= 100) {
+    alert("할인율은 0% 이상, 100% 미만으로 입력해 주세요.");
+    return;
+}
+        const sellingPrice = price * (1 - discount / 100);
+        const commission = sellingPrice * fee / 100;
+        const profit = sellingPrice - cost - commission;
+        const margin = profit / sellingPrice * 100;
+
+      document.getElementById("sellingResult").textContent = Math.round(sellingPrice).toLocaleString("ko-KR") + "원";
+
+document.getElementById("feeResult").textContent = Math.round(commission).toLocaleString("ko-KR") + "원";
+
+document.getElementById("profitResult").textContent = Math.round(profit).toLocaleString("ko-KR") + "원";
+
+document.getElementById("marginResult").textContent = margin.toFixed(2) + "%";
+document.getElementById("profitResult").classList.toggle("negative", profit < 0);
+
+document.getElementById("marginResult").classList.toggle("negative", margin < 0);
+    }
+</script>
+</body>
+</html>

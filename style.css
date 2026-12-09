@@ -1,0 +1,128 @@
+/* 전체 페이지 디자인 */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: #f1f5f9;
+}
+
+body {
+    font-family: "Malgun Gothic", sans-serif;
+    color: #1e293b;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 제목 */
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+/* 입력 항목 이름 */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* 숫자 입력란 */
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #93c5fd;
+}
+
+/* 계산 버튼 */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* 구분선 */
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+/* 계산 결과 */
+span {
+    font-weight: bold;
+    color: #2563eb;
+}/* 결과 카드 배치 */
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* 개별 결과 카드 */
+.result-card {
+    background-color: #f1f5f9;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* 결과 항목 이름 */
+.result-card p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 10px;
+}
+
+/* 결과 숫자 */
+.result-card span {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* 마진율 카드 강조 */
+.highlight {
+    background-color: #dbeafe;
+}
+
+/* 적자 발생 시 빨간색 */
+.result-card .negative {
+    color: #dc2626;
+}
+
+/* 모바일 화면 대응 */
+@media (max-width: 480px) {
+    body {
+        margin: 16px;
+        padding: 20px;
+    }
+
+    .result-card span {
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+}
